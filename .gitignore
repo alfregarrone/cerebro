@@ -35,3 +35,6 @@ Thumbs.db
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/questions/
+
+# Paquetes armados con empaque/armar.py
+dist/

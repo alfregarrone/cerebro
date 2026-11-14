@@ -18,13 +18,16 @@ jobs:
         run: pip install -q ruff pytest -r lambda/requirements.txt
 
       - name: Compilar
-        run: python -m compileall -q lambda pc pruebas tests
+        run: python -m compileall -q lambda pc pruebas tests empaque
 
       - name: Lint
-        run: ruff check lambda pc pruebas tests
+        run: ruff check lambda pc pruebas tests empaque
 
       - name: Pruebas (sin red, sin AWS, sin Windows)
         run: python -m pytest -q
+
+      - name: Armar y verificar el paquete para distribuir
+        run: python empaque/armar.py --sin-probar
 
       - name: Validar el modelo de interacción y el manifiesto
         run: |
