@@ -17,7 +17,7 @@ if not exist "config_pc.json" (
 
 rem El token y el puerto real los deja el agente en estado.json (o el token en config_pc.json, si lo pusiste vos).
 set "URL_TMP=%TEMP%\cerebro_panel_url.txt"
-python -c "import json,pathlib as p,urllib.parse as u;c=json.loads(p.Path('config_pc.json').read_text(encoding='utf-8'));e=json.loads(p.Path('estado.json').read_text(encoding='utf-8')) if p.Path('estado.json').exists() else {};t=str(c.get('panel_token') or e.get('panel_token') or '');print('http://127.0.0.1:'+str(e.get('panel_puerto') or c.get('panel_puerto') or 8765)+'/?token='+u.quote(t,safe='') if t else '')" > "%URL_TMP%"
+python -c "import json,pathlib as p,urllib.parse as u;c=json.loads(p.Path('config_pc.json').read_text(encoding='utf-8'));e=json.loads(p.Path('estado.json').read_text(encoding='utf-8')) if p.Path('estado.json').exists() else {};t=str(c.get('panel_token') or e.get('panel_token') or '');print('http://127.0.0.1:'+str(e.get('panel_puerto') or c.get('panel_puerto') or 8765)+'/?'+u.urlencode({'token':t},safe='',quote_via=u.quote) if t else '')" > "%URL_TMP%"
 set "URL="
 set /p URL=<"%URL_TMP%"
 del "%URL_TMP%" >nul 2>&1

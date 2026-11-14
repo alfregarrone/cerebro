@@ -58,7 +58,7 @@ def guardar(cfg):
 def url(cfg, con_token=True):
     base = "http://" + cfg["host"] + ":" + str(int(cfg["puerto"])) + "/"
     if con_token and cfg.get("token"):
-        return base + "?token=" + urllib.parse.quote(cfg["token"], safe="")
+        return base + "?" + urllib.parse.urlencode({"token": cfg["token"]}, safe="", quote_via=urllib.parse.quote)
     return base
 
 

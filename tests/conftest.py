@@ -52,7 +52,7 @@ def sin_red(monkeypatch):
 # ---------- la skill ----------
 
 CONFIG_SKILL = {
-    "GEMINI_API_KEY": "clave-de-prueba",
+    "GEMINI_API_KEY": "YOUR_API_KEY_HERE",
     "MODELS": [("modelo-a", None), ("modelo-b", "minimal")],
     "AI_TIMEOUT": 5.0,
     "VOICE": "",

@@ -403,7 +403,8 @@ def test_registro_y_estado(panel, pc):
 
 def test_desde_telegram_panel_devuelve_el_link(panel, pc):
     respuesta = pc._atajos_telegram(pc.norm("abrí el panel"))
-    assert panel.base + "/?token=" + panel.token in respuesta and "Solo abre en esa PC" in respuesta
+    assert f"{panel.base}/?token={panel.token}" in respuesta
+    assert "Solo abre en esa PC" in respuesta
     assert pc._orden_telegram("panel").startswith("Panel de Cerebro: http://127.0.0.1:")
     assert pc._orden_telegram("url del panel").startswith("Panel de Cerebro: http://127.0.0.1:")
 

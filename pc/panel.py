@@ -355,7 +355,8 @@ def url(con_token=True):
         return ""
     host = _ip_local() if _PANEL["en_red"] else "127.0.0.1"
     base = "http://" + host + ":" + str(_PANEL["puerto"]) + "/"
-    return base + "?token=" + urllib.parse.quote(token(), safe="") if con_token else base
+    consulta = urllib.parse.urlencode({"token": token()}, safe="", quote_via=urllib.parse.quote)
+    return base + "?" + consulta if con_token else base
 
 
 def url_para_telegram():
