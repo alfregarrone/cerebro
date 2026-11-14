@@ -138,7 +138,7 @@ def probar(carpeta):
     """Compila y corre la suite desde el paquete mismo: lo que recibe el comprador tiene que andar."""
     entorno = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
     for comando in ([sys.executable, "-m", "compileall", "-q", "lambda", "pc", "tests"],
-                    [sys.executable, "-m", "pytest", "-q"]):
+                    [sys.executable, "-m", "pytest"]):
         r = subprocess.run(comando, cwd=carpeta, env=entorno, capture_output=True, text=True)
         if r.returncode != 0:
             raise Falla("falló `" + " ".join(comando[1:]) + "` adentro del paquete:\n" + (r.stdout + r.stderr)[-2500:])
